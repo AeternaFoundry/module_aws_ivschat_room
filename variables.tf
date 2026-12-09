@@ -12,6 +12,10 @@ Optional:
     - message_review_handler (block):
         - fallback_result (optional)
         - uri (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -25,6 +29,11 @@ EOT
     message_review_handler = optional(object({
       fallback_result = optional(string)
       uri             = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

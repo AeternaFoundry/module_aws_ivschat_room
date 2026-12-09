@@ -16,5 +16,14 @@ resource "aws_ivschat_room" "ivschat_rooms" {
       uri             = message_review_handler.value.uri
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
